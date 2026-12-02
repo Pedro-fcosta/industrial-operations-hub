@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, Res
 import sqlite3
 from datetime import datetime
 import os
+import secrets
 import csv
 import io
 import zipfile
@@ -10,15 +11,15 @@ import zipfile
 # =======================================================
 
 app = Flask(__name__)
-app.secret_key = 'hub_setor_torres'
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 
 # =========================
 # CONFIGURAÇÕES GERAIS
 # =========================
 
-DATABASE = "database.db"
-PASTA_EXPORTS_BI = r"C:\Pedro Costa\NUCLEP\HUB Torres\exports"
+DATABASE = os.environ.get("APP_DATABASE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.db"))
+PASTA_EXPORTS_BI = os.environ.get("APP_EXPORTS_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "exports"))
 
 
 SETORES = [
@@ -1832,4 +1833,4 @@ def exportar_dados_bi():
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)

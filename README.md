@@ -235,6 +235,11 @@ http://127.0.0.1:5000
 ---
 
 ## Escopo e segurança
+### Configuração local
+
+O servidor inicia apenas em `127.0.0.1:5000`, sem modo debug. A variável `FLASK_SECRET_KEY` permite configurar uma chave de sessão persistente; se ausente, uma chave aleatória é criada a cada inicialização (as sessões anteriores deixam de valer). Não publique a chave no Git. `APP_DATABASE` permite apontar para uma cópia local do SQLite, mantendo os dados de demonstração originais. A variável `APP_EXPORTS_DIR` permite escolher a pasta de exportação; por padrão, é usada `exports/` ao lado de `app.py`.
+
+
 
 Esta versão é um protótipo de portfólio, para execução local e demonstração com dados de teste. Não possui autenticação administrativa completa nem validação para uso em produção. Não exponha o servidor de desenvolvimento à internet e não utilize registros, documentos ou informações reais de uma empresa sem autorização.
 
