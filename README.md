@@ -234,6 +234,10 @@ http://127.0.0.1:5000
 
 ---
 
+## Escopo e segurança
+
+Esta versão é um protótipo de portfólio, para execução local e demonstração com dados de teste. Não possui autenticação administrativa completa nem validação para uso em produção. Não exponha o servidor de desenvolvimento à internet e não utilize registros, documentos ou informações reais de uma empresa sem autorização.
+
 ## Possíveis Indicadores Gerados
 
 A partir dos dados registrados no sistema, é possível criar indicadores como:
